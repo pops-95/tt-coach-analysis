@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+tt-coach-analysis/data/downloads/*
+tt-coach-analysis/static/outputs/*
+!tt-coach-analysis/data/downloads/.gitkeep
+!tt-coach-analysis/static/outputs/.gitkeep

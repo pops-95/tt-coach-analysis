@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TT Coach Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">YOLO table tennis PoC</p>
+            <h1>Analyze a match from YouTube</h1>
+          </div>
+          <div class="status-pill" id="statusPill">Idle</div>
+        </header>
+
+        <section class="analysis-grid">
+          <form class="control-panel" id="analysisForm">
+            <label>
+              YouTube link
+              <input id="youtubeUrl" name="url" type="url" placeholder="https://www.youtube.com/watch?v=..." required>
+            </label>
+
+            <div class="field-row">
+              <label>
+                Model
+                <input id="modelName" name="model" value="{{ default_model }}">
+              </label>
+              <label>
+                Device
+                <input id="deviceName" name="device" value="{{ default_device }}">
+              </label>
+              <label>
+                Max seconds
+                <input id="maxSeconds" name="max_seconds" type="number" min="5" max="600" value="90">
+              </label>
+              <label>
+                Samples / sec
+                <input id="sampleRate" name="sample_rate" type="number" min="0.2" max="8" step="0.2" value="2">
+              </label>
+            </div>
+
+            <button type="submit" id="submitButton">
+              <span>Start analysis</span>
+            </button>
+          </form>
+
+          <section class="progress-panel">
+            <div class="progress-meta">
+              <span id="progressLabel">Ready</span>
+              <strong id="progressValue">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p id="messageText">Paste a YouTube table tennis clip to generate annotated video and first-pass metrics.</p>
+          </section>
+        </section>
+
+        <section class="result-layout" id="resultLayout" hidden>
+          <div class="video-panel">
+            <video id="resultVideo" controls></video>
+          </div>
+
+          <aside class="metrics-panel">
+            <h2>Match Signals</h2>
+            <div class="metric-list" id="metricList"></div>
+            <div class="notes" id="notes"></div>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
